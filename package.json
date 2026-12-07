@@ -1,0 +1,39 @@
+{
+  "name": "shensol-oil-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend API for the Shensol Oil (Trans-Atlantic Energies) corporate website: contact enquiries.",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\"",
+    "notifications:retry": "node dist/scripts/retry-notifications.js",
+    "notifications:retry:dev": "tsx src/scripts/retry-notifications.ts",
+    "email:test": "node dist/scripts/test-email.js",
+    "email:test:dev": "tsx src/scripts/test-email.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.0",
+    "nodemailer": "^7.0.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3"
+  }
+}
